@@ -1,0 +1,11 @@
+{
+  "name": "3D Arcade Poker",
+  "short_name": "Arcade Poker",
+  "description": "Offline single-player video poker for arcade cabinets.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#050b18",
+  "theme_color": "#050b18"
+}

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#050b18">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>3D Arcade Poker</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="cabinet" id="cabinet" aria-label="3D Arcade Poker">
+    <div class="scanlines" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">♠</div><div><div class="eyebrow">VIDEO POKER · EST. 1982</div><h1>3D <span>ARCADE</span> POKER</h1></div></div>
+      <div class="meters">
+        <div class="meter"><span class="meter-label">CREDITS</span><strong id="credits">100</strong></div>
+        <div class="meter bet-meter"><span class="meter-label">BET</span><strong id="bet">1</strong></div>
+        <div class="meter"><span class="meter-label">HIGH SCORE</span><strong id="highScore">0</strong></div>
+      </div>
+      <div class="top-actions"><button class="icon-button" id="soundToggle" aria-label="Toggle sound" title="Sound on">♫</button><button class="icon-button" id="fullscreenButton" aria-label="Toggle fullscreen" title="Fullscreen">⛶</button></div>
+    </header>
+
+    <section class="game-area">
+      <div class="stage-top"><span class="live-dot"></span><span id="status">READY TO PLAY</span><span class="round-label">ROUND <b id="round">01</b></span></div>
+      <div class="table-glow"></div>
+      <div class="cards" id="cards" aria-label="Your five cards"></div>
+      <div class="message" id="message" aria-live="polite"><span class="message-star">✦</span><span id="messageText">PLACE YOUR BET · PRESS DEAL</span><span class="message-star">✦</span></div>
+      <div class="controls-row">
+        <button class="control-button secondary" id="betButton"><span class="btn-icon">＋</span><span class="btn-label">BET</span><span class="btn-sub">1 — 5</span></button>
+        <button class="control-button main-action" id="dealButton"><span class="action-light"></span><span class="btn-icon">▶</span><span class="btn-label" id="dealLabel">DEAL</span><span class="btn-sub" id="dealSub">START HAND</span></button>
+        <button class="control-button secondary" id="backButton"><span class="btn-icon">↺</span><span class="btn-label">RESET</span><span class="btn-sub">NEW GAME</span></button>
+      </div>
+      <div class="hint-line"><span class="keycap">←</span><span class="keycap">→</span> NAVIGATE <i>·</i> <span class="keycap">X</span> SELECT / HOLD <i>·</i> <span class="keycap">ENTER</span> DEAL / DRAW <i>·</i> <span class="keycap">B</span> BET</div>
+    </section>
+
+    <footer class="bottom-panel">
+      <section class="payout-box">
+        <div class="panel-title"><span>★</span> PAYOUT TABLE <small>JACKS OR BETTER</small></div>
+        <div class="payout-grid" id="payoutGrid"></div>
+      </section>
+      <div class="side-panel">
+        <div class="payline" id="payline"><span class="payline-icon">◆</span><div><small>LAST WIN</small><strong id="lastWin">—</strong></div></div>
+        <button class="pause-button" id="pauseButton">Ⅱ <span>PAUSE</span></button>
+      </div>
+    </footer>
+    <div class="pause-overlay" id="pauseOverlay" hidden><div class="pause-card"><div class="pause-emblem">Ⅱ</div><h2>GAME PAUSED</h2><p>TAKE A BREATHER, PLAYER</p><button id="resumeButton">RESUME GAME</button></div></div>
+    <div class="toast" id="toast" role="status"></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

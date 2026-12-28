@@ -1,0 +1,48 @@
+1<?xml version="1.0" encoding="utf-8"?>
+2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+3    package="com.arcade.poker"
+4    android:versionCode="1"
+5    android:versionName="1.0" >
+6
+7    <uses-sdk
+8        android:minSdkVersion="28"
+9        android:targetSdkVersion="28" />
+10
+11    <application
+11-->/home/runner/work/PlayGround/PlayGround/android/app/src/main/AndroidManifest.xml:2:5-18:19
+12        android:allowBackup="false"
+12-->/home/runner/work/PlayGround/PlayGround/android/app/src/main/AndroidManifest.xml:3:9-36
+13        android:debuggable="true"
+14        android:extractNativeLibs="false"
+15        android:hardwareAccelerated="true"
+15-->/home/runner/work/PlayGround/PlayGround/android/app/src/main/AndroidManifest.xml:4:9-43
+16        android:label="3D Arcade Poker"
+16-->/home/runner/work/PlayGround/PlayGround/android/app/src/main/AndroidManifest.xml:5:9-40
+17        android:theme="@style/AppTheme"
+17-->/home/runner/work/PlayGround/PlayGround/android/app/src/main/AndroidManifest.xml:6:9-40
+18        android:usesCleartextTraffic="false" >
+18-->/home/runner/work/PlayGround/PlayGround/android/app/src/main/AndroidManifest.xml:7:9-45
+19        <activity
+19-->/home/runner/work/PlayGround/PlayGround/android/app/src/main/AndroidManifest.xml:8:9-17:20
+20            android:name="com.arcade.poker.MainActivity"
+20-->/home/runner/work/PlayGround/PlayGround/android/app/src/main/AndroidManifest.xml:9:13-41
+21            android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
+21-->/home/runner/work/PlayGround/PlayGround/android/app/src/main/AndroidManifest.xml:10:13-83
+22            android:exported="true"
+22-->/home/runner/work/PlayGround/PlayGround/android/app/src/main/AndroidManifest.xml:11:13-36
+23            android:screenOrientation="landscape" >
+23-->/home/runner/work/PlayGround/PlayGround/android/app/src/main/AndroidManifest.xml:12:13-50
+24            <intent-filter>
+24-->/home/runner/work/PlayGround/PlayGround/android/app/src/main/AndroidManifest.xml:13:13-16:29
+25                <action android:name="android.intent.action.MAIN" />
+25-->/home/runner/work/PlayGround/PlayGround/android/app/src/main/AndroidManifest.xml:14:17-69
+25-->/home/runner/work/PlayGround/PlayGround/android/app/src/main/AndroidManifest.xml:14:25-66
+26
+27                <category android:name="android.intent.category.LAUNCHER" />
+27-->/home/runner/work/PlayGround/PlayGround/android/app/src/main/AndroidManifest.xml:15:17-77
+27-->/home/runner/work/PlayGround/PlayGround/android/app/src/main/AndroidManifest.xml:15:27-74
+28            </intent-filter>
+29        </activity>
+30    </application>
+31
+32</manifest>
