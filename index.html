@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#101a39" />
+  <meta name="description" content="A little game of tic-tac-toe beneath the temples of Cambodia." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+  <title>Angkor Tic Tac Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="sky-glow" aria-hidden="true"></div>
+  <div class="stars" aria-hidden="true"></div>
+  <svg class="temple-scene" viewBox="0 0 1440 460" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="templeGold" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#e1ac64" stop-opacity=".34"/><stop offset="1" stop-color="#b96d50" stop-opacity=".1"/></linearGradient>
+    </defs>
+    <path d="M0 335 Q180 300 360 337 T720 330 T1080 338 T1440 326 V460 H0Z" fill="#101b35" opacity=".8"/>
+    <g fill="url(#templeGold)" stroke="#e9bd7a" stroke-opacity=".24" stroke-width="2">
+      <path d="M360 370h720v-22h-26v-27h-25v-20h-27v-35h-36v-28h-28v-26h-22v-33h-24v-25l-21 25v33h-22v26h-29v28h-31v35h-27v20h-25v27h-26v22H360z"/>
+      <path d="M496 348h448v-18h-24v-28h-32v-26h-31v-28h-26v-24h-27v-29h-22v-24l-18 24v29h-26v24h-27v28h-32v26h-31v28h-26v18z" opacity=".8"/>
+      <path d="M622 303h196v-23h-26v-28h-27v-22h-24v-27h-22v-22l-18 22v27h-26v22h-27v28h-26v23z" opacity=".72"/>
+      <path d="M210 420V323l20-18 20 18v97zm8-71h24v-24h-24zm-5 71h34v-34h-34zm1017 0V323l20-18 20 18v97zm8-71h24v-24h-24zm-5 71h34v-34h-34z" opacity=".65"/>
+      <path d="M0 404h1440v56H0z" opacity=".35"/>
+    </g>
+    <g stroke="#e6b66e" stroke-opacity=".32" fill="none">
+      <path d="M366 371h706M501 349h438M627 304h186M436 371v48m65-70v70m95-70v70m110-70v70m110-70v70m96-70v70m65-70v70M542 349v70m82-70v70m79-70v70m82-70v70m76-70v70"/>
+    </g>
+  </svg>
+
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Angkor Tic Tac Toe home">
+        <span class="brand-mark" aria-hidden="true">✦</span>
+        <span>ANGKOR<span class="brand-light">PLAY</span></span>
+      </a>
+      <div class="country-tag"><span class="flag"><i></i></span><span>CAMBODIA · KINGDOM OF WONDER</span></div>
+    </header>
+
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow"><span></span> A CLASSIC, REIMAGINED</p>
+      <h1 id="page-title">A little game<br class="mobile-break"/> beneath the <em>temples.</em></h1>
+      <p class="intro-copy">Three in a row, with the spirit of Cambodia.<br class="desktop-break"/> Take a breath, choose your side, and play.</p>
+    </section>
+
+    <section class="game-card" aria-label="Tic tac toe game">
+      <div class="card-topline">
+        <div class="mode-switch" role="group" aria-label="Choose game mode">
+          <button class="mode-button active" id="friend-mode" type="button" aria-pressed="true">Two players</button>
+          <button class="mode-button" id="computer-mode" type="button" aria-pressed="false">Vs. guardian <span class="sparkle">✦</span></button>
+        </div>
+        <div class="round-label"><span class="live-dot"></span><span id="round-label">ROUND 01</span></div>
+      </div>
+
+      <div class="scoreboard" aria-label="Score">
+        <div class="player-score active-player" id="score-x-panel">
+          <span class="player-symbol x-symbol">×</span>
+          <div class="player-info"><span class="player-name" id="player-x-name">PLAYER ONE</span><strong id="score-x">0</strong></div>
+        </div>
+        <div class="score-divider"><span>VS</span></div>
+        <div class="player-score" id="score-o-panel">
+          <span class="player-symbol o-symbol">○</span>
+          <div class="player-info"><span class="player-name" id="player-o-name">PLAYER TWO</span><strong id="score-o">0</strong></div>
+        </div>
+      </div>
+
+      <div class="game-status" aria-live="polite" aria-atomic="true">
+        <span class="turn-marker" id="turn-marker">×</span>
+        <span id="status-text">Player One's turn</span>
+      </div>
+
+      <div class="board" role="grid" aria-label="Tic tac toe board">
+        <button class="cell" type="button" role="gridcell" data-index="0" aria-label="Row 1, column 1, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-index="1" aria-label="Row 1, column 2, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-index="2" aria-label="Row 1, column 3, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-index="3" aria-label="Row 2, column 1, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-index="4" aria-label="Row 2, column 2, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-index="5" aria-label="Row 2, column 3, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-index="6" aria-label="Row 3, column 1, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-index="7" aria-label="Row 3, column 2, empty"></button>
+        <button class="cell" type="button" role="gridcell" data-index="8" aria-label="Row 3, column 3, empty"></button>
+        <svg class="win-line" viewBox="0 0 300 300" aria-hidden="true"><line id="win-line" x1="0" y1="0" x2="0" y2="0" /></svg>
+      </div>
+
+      <div class="game-actions">
+        <button class="reset-button" id="new-round" type="button"><span aria-hidden="true">↻</span> New round</button>
+        <button class="text-button" id="reset-score" type="button">Reset score</button>
+      </div>
+      <p class="card-footnote"><span aria-hidden="true">✧</span> GOOD FORTUNE TO BOTH PLAYERS <span aria-hidden="true">✧</span></p>
+    </section>
+    <footer class="page-footer"><span>INSPIRED BY THE WONDERS OF</span><strong>ANGKOR WAT</strong><span>·</span><span>SIEM REAP, CAMBODIA</span></footer>
+  </main>
+  <div class="corner-lotus lotus-left" aria-hidden="true">❋</div>
+  <div class="corner-lotus lotus-right" aria-hidden="true">❋</div>
+  <script src="app.js"></script>
+</body>
+</html>
